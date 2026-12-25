@@ -1,0 +1,36 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>COCO TABLE | セッションルーム</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><span class="logo">◇</span><div>COCO TABLE<small>PLAY BEYOND THE BOARD</small></div></div><button id="roomTitle" title="ルームメニュー">ルーム選択</button><span id="conn">未接続</span><nav id="topTools" hidden>
+<button class="iconBtn" data-pop="characterPop" title="マイキャラクター一覧" aria-label="マイキャラクター一覧">☺</button>
+<button class="iconBtn" data-pop="panelPop" title="スクリーンパネル一覧" aria-label="スクリーンパネル一覧">◈</button>
+<button class="iconBtn" data-pop="markerPop" title="マーカーパネル一覧" aria-label="マーカーパネル一覧">◇</button>
+<button class="iconBtn" data-pop="notePop" title="シナリオテキスト一覧" aria-label="シナリオテキスト一覧">▣</button>
+<button class="iconBtn" data-pop="scenePop" title="シーン一覧" aria-label="シーン一覧">▸</button>
+<button class="iconBtn" data-pop="effectPop" title="カットイン一覧" aria-label="カットイン一覧">✦</button>
+<button class="iconBtn account" data-pop="accountPop" title="アカウントメニュー" aria-label="アカウントメニュー">●</button>
+</nav></header>
+<main id="lobby"><section class="hero"><p class="eyebrow">PRIVATE VIRTUAL TABLETOP</p><h1>物語は、<br>盤面の向こうへ。</h1><p>動的パネルと共有盤面を使って、友人とオンラインセッション。</p><p class="quiet">クラウド開発版 • 招待制の共同プレイ環境</p></section><section class="lobbycard"><h2>新しいルーム</h2><label>ルーム名<input id="newTitle" placeholder="新しいセッション"></label><label>GM用ルーム作成キー<input id="cloudCreateKey" type="password" autocomplete="off" placeholder="GMのみに共有"></label><button id="create" class="primary">ルームを作成</button><h2>招待リンクから参加</h2><label>招待URL<input id="joinLink" placeholder="招待URL"></label><label>表示名<input id="joinName" placeholder="プレイヤー"></label><button id="join" class="primary">参加する</button><div id="savedRooms"></div></section></main>
+<main id="table" hidden>
+<section id="boardArea">
+<div id="viewport"><div id="stage"><div id="background"></div><div id="foreground"></div><div id="gridLayer"></div><div id="objects"></div></div><div id="timerLayer"></div></div>
+<div id="characters"></div>
+<div class="bgmbar"><input id="volume" type="range" min="0" max="1" step=".01" value=".6" aria-label="音量"><button id="mute" title="ミュート">♬</button><button id="musicStop" title="BGM停止" data-gm>■</button><button data-gm id="music">BGM01</button><button data-gm id="music2">BGM02</button></div>
+<div id="sceneName" hidden>盤面</div><span id="timer" hidden></span>
+<div id="messageBox" hidden><div><strong id="speaker"></strong><button id="closeMessage" title="メッセージを閉じる">×</button></div><p id="messageBody"></p></div>
+<div id="zoomControls"><button id="zoomIn" title="拡大">⊕</button><input type="range" id="zoomRange" min=".08" max="4" step=".01" value="1" aria-label="拡大率"><button id="zoomOut" title="縮小">⊖</button><button id="fit" title="全体表示">□</button><span id="zoomLabel">100%</span></div>
+<button id="pencil" class="pencil" aria-label="盤面メニュー" title="盤面メニュー" data-pop="boardPop">✎</button>
+<div id="cutin" hidden></div><div id="selectedBar" hidden></div>
+<div id="tools">
+<section id="roomPop" class="popover" hidden><div class="popHead">ルームメニュー<button data-close>×</button></div><button id="invite" hidden>友達を招待</button><button data-gm id="zip">ルームデータのインポート（ZIP）</button><button data-gm id="package">ルームデータ公開リンク</button><button data-gm id="export">状態を保存</button><p class="quiet" id="importResult"></p><input type="file" id="zipFile" accept=".zip" hidden></section>
+<section id="accountPop" class="popover" hidden><div class="popHead">アカウント<button data-close>×</button></div><p id="memberCount">メンバーリスト</p><button id="exit" hidden>ルームから退出</button></section>
+<section id="characterPop" class="popover" hidden><div class="popHead">マイキャラクター一覧<button data-new="character" data-gm>＋</button><button data-close>×</button></div><div id="characterList"></div></section>
+<section id="panelPop" class="popover" hidden><div class="popHead">スクリーンパネル一覧<button data-new="panel" data-gm>＋</button><button data-close>×</button></div><div id="panelList"></div></section>
+<section id="markerPop" class="popover" hidden><div class="popHead">マーカーパネル一覧<button data-new="marker" data-gm>＋</button><button data-close>×</button></div><div id="markerList"></div></section>
+<section id="scenePop" class="popover" hidden><div class="popHead">シーン一覧<button data-gm id="saveScene">＋</button><button data-close>×</button></div><div id="sceneList"></div></section>
+<section id="notePop" class="popover" hidden><div class="popHead">シナリオテキスト一覧<button data-gm id="noteAdd">＋</button><button data-close>×</button></div><div id="noteList"></div></section>
+<section id="effectPop" class="popover" hidden><div class="popHead">カットイン一覧<button data-gm id="cutinAdd">＋</button><button data-close>×</button></div><div id="effectList"></div></section>
+<section id="boardPop" class="popover" hidden><button data-gm id="boardSettings" class="menuItem"><span>▧</span><div><strong>前景・背景を変更</strong><small>メインフィールドの画像を設定します</small></div></button><button data-gm data-new="panel" class="menuItem"><span>▣</span><div><strong>スクリーンパネルを追加</strong><small>常に表示する画像オブジェクト</small></div></button><button data-gm data-new="marker" class="menuItem"><span>♦</span><div><strong>マーカーパネルを追加</strong><small>シーン内で表示する画像オブジェクト</small></div></button><button data-gm data-new="dice" class="menuItem"><span>⚄</span><div><strong>ダイスシンボルを追加</strong><small>盤面上でダイスを振る</small></div></button><button data-gm data-new="card" class="menuItem"><span>▥</span><div><strong>カードを追加</strong><small>表裏を設定できるカード</small></div></button><button data-gm id="timerSet" class="menuItem"><span>◴</span><div><strong>タイマーを表示</strong><small>移動可能な共有タイマーを配置</small></div></button><button data-gm data-new="dynamic" class="menuItem"><span>⌘</span><div><strong>動的パネルを追加</strong><small>HTML / JavaScript / 外部ページ</small></div></button><div class="boardoptions"><label><input type="checkbox" id="grid"> グリッド</label><label><input type="checkbox" id="editMode" checked> 編集モード</label></div></section>
+</div><div id="contextMenu" class="popover" hidden></div></section>
+<aside id="chat"><div id="chatHead"><button id="chatHide" title="チャットを閉じる">›|</button><strong>ルームチャット</strong><button id="chatSettings" title="チャットの設定">⚙</button></div><div id="messages" aria-live="polite"></div><div id="tabs"></div><form id="chatForm"><div id="chatIdentity"><span id="chatName">GM</span><label><input type="checkbox" id="secret"> 自分だけ</label><button type="submit">送信</button></div><div id="dice"><button type="button" data-roll="1D6">D6</button><button type="button" data-roll="1D10">D10</button><button type="button" data-roll="1D20">D20</button><button type="button" data-roll="1D100">D100</button></div><textarea id="chatText" rows="3" placeholder="メッセージを入力"></textarea></form><div class="chatFooter">Dice engine • basic</div></aside>
+<button id="chatShow" title="ルームチャットを開く" hidden>‹|</button>
+</main>
+<dialog id="editor"><form id="editForm"><h2 id="dialogTitle">設定</h2><div id="fields"></div><div class="dialogActions"><button type="button" id="cancel">閉じる</button><button type="submit" class="primary">保存</button></div></form></dialog><div id="toast" role="status" hidden></div><audio id="audio"></audio><audio id="audio2"></audio><script src="config.js"></script><script type="module" src="app.js"></script></body></html>
